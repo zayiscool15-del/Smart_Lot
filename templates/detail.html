@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Lot {{ lot.code }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <a href="{{ url_for('directory') }}">&#8592; Parking directory</a>
+  <h1>Lot {{ lot.code }}</h1>
+  <p>Published designation: {{ lot.categories|join(' · ') }}</p>
+</section>
+<section class="panel">
+  <h2>Locate this lot</h2>
+  <p>Open the WSSU campus map and look for {{ lot.code }}. Check the sign at the lot for current access rules.</p>
+  <a class="button" href="{{ map_url }}">Open WSSU campus map &#8599;</a>
+</section>
+{% endblock %}

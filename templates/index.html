@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find a campus parking lot.</h1>
+  <p>Look up a WSSU lot by code or browse by parking designation.</p>
+</section>
+<form class="search" method="get" action="{{ url_for('directory') }}">
+  <label for="q">Lot code<input id="q" name="q" value="{{ query }}" maxlength="32" placeholder="e.g. LSW"></label>
+  <label for="category">Designation<select id="category" name="category">
+    <option value="">All designations</option>
+    {% for key, label in categories.items() %}
+    <option value="{{ key }}"{% if key == selected %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select></label>
+  <button type="submit">Find lots</button>
+</form>
+<section aria-labelledby="results">
+  <div class="results"><h2 id="results">{{ lots|length }} {{ 'lot' if lots|length == 1 else 'lots' }}</h2>
+  {% if selected or query %}<a href="{{ url_for('directory') }}">Clear filters</a>{% endif %}</div>
+  {% if lots %}
+  <ul class="grid">
+    {% for lot in lots %}
+    <li><a class="lot" href="{{ url_for('lot_detail', code=lot.code) }}">
+      <strong>Lot {{ lot.code }}</strong><span>{{ lot.categories|join(' · ') }}</span>
+      <span class="arrow" aria-hidden="true">&#8594;</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><h3>No matching lots</h3><p>Try another code or clear your filters.</p></div>
+  {% endif %}
+</section>
+<p class="note">This directory covers selected lots and shows published designations. Check posted signs and current <a href="{{ rules_url }}">WSSU parking guidance</a> before parking.</p>
+{% endblock %}

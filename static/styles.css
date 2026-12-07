@@ -1,0 +1,33 @@
+:root{font-family:system-ui,sans-serif;color:#221b1d;background:#f8f5f2;--red:#8b1734;--line:#e1d8d6}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{width:min(100% - 2rem,66rem);margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.nav,.footer,.results{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav{min-height:4.25rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:-.035em;text-decoration:none;color:#221b1d}
+.brand span{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.5rem;background:var(--red);color:#fff}
+a{color:var(--red);text-underline-offset:.2em}
+.hero{padding:3.1rem 0 1.6rem}
+.hero h1{margin:.35rem 0;color:#361520;font-size:clamp(2.4rem,6vw,4.45rem);line-height:1.04;letter-spacing:-.065em}
+.hero p{margin:.8rem 0;color:#51454b;line-height:1.55}
+.search{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:end;gap:.85rem;background:#fff;border:1px solid var(--line);padding:1rem;border-radius:1rem}
+label{display:grid;gap:.35rem;font-size:.9rem;font-weight:700}
+input,select,button,.button{font:inherit;min-height:2.85rem;padding:.6rem .85rem;border-radius:.55rem}
+input,select{border:1px solid #9f8d92;background:#fff;color:#221b1d;width:100%;min-width:0}
+button,.button{border:1px solid var(--red);background:var(--red);color:white;cursor:pointer;font-weight:700}
+.button{display:inline-block;text-decoration:none}
+:focus-visible{outline:3px solid #28499a;outline-offset:3px}
+.results{margin-top:1.7rem}
+.results h2{font-size:1.2rem}
+.grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem}
+.lot,.panel,.empty{border:1px solid var(--line);border-radius:.75rem;background:white;padding:1rem}
+.lot{display:grid;grid-template-columns:1fr auto;gap:.28rem;text-decoration:none;color:#221b1d;height:100%}
+.lot strong{font-size:1.18rem}
+.lot span:not(.arrow){grid-column:1;color:#55474d;font-size:.875rem}
+.arrow{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--red)}
+.lot:hover{border-color:var(--red)}
+.note,.footer{color:#55474d;font-size:.875rem;line-height:1.5}
+.footer{border-top:1px solid var(--line);margin-top:2rem;padding:.7rem 0}
+.panel h2,.empty h3{margin-top:0}
+@media(max-width:35rem){.search{grid-template-columns:1fr}.hero{padding-top:1.9rem}.footer{align-items:start;flex-direction:column;gap:.25rem}.nav a:last-child{font-size:.85rem}}

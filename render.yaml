@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: smartlotsu-course
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

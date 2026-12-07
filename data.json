@@ -1,0 +1,6 @@
+{
+  "commuter": ["BB", "CC", "E", "LSW", "PC", "YC"],
+  "resident": ["K", "O/OR", "P/PC/PS", "R/RR", "W", "X", "DD", "EE"],
+  "faculty": ["A", "D", "F", "G", "H", "J", "LS", "LSE", "M", "N", "O/OR", "R/RR", "U", "V"],
+  "metered": ["T"]
+}
