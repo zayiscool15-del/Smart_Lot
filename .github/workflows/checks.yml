@@ -14,8 +14,10 @@ jobs:
       - run: python -m unittest -v
       - run: docker build -t smartlotsu .
       - name: Smoke test Docker
+        shell: bash
         run: |
           docker run --rm -d --name smartlotsu -p 127.0.0.1:8000:8000 smartlotsu
           trap 'docker logs smartlotsu; docker stop smartlotsu' EXIT
-          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          curl --retry 12 --retry-all-errors --max-time 3 --retry-delay 1 -fsS http://127.0.0.1:8000/health
           curl -fsS 'http://127.0.0.1:8000/api/lots?q=LSW&category=commuter' | python -c 'import json, sys; assert [lot["code"] for lot in json.load(sys.stdin)["lots"]] == ["LSW"]'
+
